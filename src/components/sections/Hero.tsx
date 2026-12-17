@@ -185,15 +185,15 @@ export function Hero() {
         </Reveal>
 
         <Reveal delay={0.05}>
-          <h1 className="mt-5 max-w-[1040px] text-[36px] font-semibold leading-[1.04] tracking-[-0.045em] text-balance sm:text-[48px] lg:text-[56px]">
-            <span className="block">
+          <h1 className="mt-5 max-w-[1040px] text-[30px] font-semibold leading-[1.06] tracking-[-0.045em] text-balance sm:text-[48px] lg:text-[56px]">
+            <span className="sm:block">
               {hero.titleA}{" "}
               <span className="whitespace-nowrap">
                 <IconTile icon={Target} className="mr-[0.14em]" />
                 {hero.titleTileWord}
               </span>
-            </span>
-            <span className="block">
+            </span>{" "}
+            <span className="sm:block">
               {hero.titleB} <span className="text-gradient">{hero.titleGradient}</span>
             </span>
           </h1>

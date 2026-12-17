@@ -10,7 +10,8 @@ import { PillButton } from "@/components/shared";
 /* ---------- WhatsApp ---------- */
 
 export function whatsappUrl(text: string) {
-  return `https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(text)}`;
+  // api.whatsapp.com directly: the wa.me redirect breaks emojis.
+  return `https://api.whatsapp.com/send?phone=${brand.whatsapp}&text=${encodeURIComponent(text)}`;
 }
 
 export function WhatsAppIcon({ className }: { className?: string }) {

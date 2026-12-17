@@ -14,6 +14,7 @@ import { Faq } from "@/components/sections/Faq";
 import { FinalCta, Footer } from "@/components/sections/FinalCta";
 import { brand, faq } from "@/content/fr";
 import { BookingProvider, WhatsAppFloat } from "@/components/Booking";
+import { FitHeadings } from "@/components/FitHeadings";
 
 const jsonLd = [
   {
@@ -58,6 +59,7 @@ export default function Home() {
       </main>
       <Footer />
       <WhatsAppFloat />
+      <FitHeadings />
     </BookingProvider>
   );
 }

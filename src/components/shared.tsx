@@ -105,6 +105,11 @@ export function HeadingWithTile({
   invert?: boolean;
   tight?: boolean;
 }) {
+  // Sur mobile, la phrase d'accroche (tout avant la dernière ponctuation forte) passe en petite ligne
+  // au-dessus du titre, pour que le titre lui-même tienne en 3 lignes. Sur desktop, rien ne change.
+  const cut = before ? Math.max(before.lastIndexOf(". "), before.lastIndexOf("? "), before.lastIndexOf(": ")) : -1;
+  const lead = cut > 0 ? before!.slice(0, cut + 1) : "";
+  const rest = cut > 0 ? before!.slice(cut + 2) : before;
   return (
     <Tag
       className={clsx(
@@ -114,7 +119,18 @@ export function HeadingWithTile({
         className,
       )}
     >
-      {before ? <>{before} </> : null}
+      {lead ? (
+        <span
+          data-lead
+          className={clsx(
+            "mb-2 block text-[16px] font-medium leading-snug tracking-[-0.01em] sm:mb-0 sm:inline sm:text-[1em] sm:font-semibold sm:leading-[inherit] sm:tracking-[inherit]",
+            invert ? "text-white/70 sm:text-white" : "text-muted sm:text-ink",
+          )}
+        >
+          {lead}{" "}
+        </span>
+      ) : null}
+      {rest ? <>{rest} </> : null}
       <span className="whitespace-nowrap">
         <IconTile icon={icon} variant={invert ? "white" : "blue"} className="mr-[0.18em]" />
         <span className={invert ? "text-white underline decoration-white/40 underline-offset-[0.12em]" : "text-gradient"}>
