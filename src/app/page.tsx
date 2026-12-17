@@ -8,12 +8,12 @@ import { Mechanism } from "@/components/sections/Mechanism";
 import { WhatYouGet } from "@/components/sections/WhatYouGet";
 import { ForWho } from "@/components/sections/ForWho";
 import { WhyDifferent } from "@/components/sections/WhyDifferent";
-import { Roadmap } from "@/components/sections/Roadmap";
 import { About } from "@/components/sections/About";
 import { Offer } from "@/components/sections/Offer";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta, Footer } from "@/components/sections/FinalCta";
 import { brand, faq } from "@/content/fr";
+import { BookingProvider, WhatsAppFloat } from "@/components/Booking";
 
 const jsonLd = [
   {
@@ -38,7 +38,7 @@ const jsonLd = [
 
 export default function Home() {
   return (
-    <>
+    <BookingProvider>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Navbar />
       <main>
@@ -51,13 +51,13 @@ export default function Home() {
         <WhatYouGet />
         <ForWho />
         <WhyDifferent />
-        <Roadmap />
         <About />
         <Offer />
         <Faq />
         <FinalCta />
       </main>
       <Footer />
-    </>
+      <WhatsAppFloat />
+    </BookingProvider>
   );
 }

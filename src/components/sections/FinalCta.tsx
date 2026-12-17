@@ -3,6 +3,7 @@
 import { Rocket, Check, Send, ArrowUpRight, Compass } from "lucide-react";
 import { brand, finalCta, footer } from "@/content/fr";
 import { Container, HeadingWithTile, IconTile, PillButton, Reveal, Wordmark } from "@/components/shared";
+import { WhatsAppButton } from "@/components/Booking";
 
 function SocialIcon({ label, path }: { label: string; path: string }) {
   return (
@@ -81,6 +82,7 @@ export function FinalCta() {
           <PillButton href={brand.checkoutUrl} size="lg" icon={ArrowUpRight}>
             {finalCta.cta}
           </PillButton>
+          <WhatsAppButton size="lg" className="mt-3" />
           <p className="mt-4 text-[12.5px] text-subtle">{finalCta.micro}</p>
         </Reveal>
       </Container>

@@ -1,11 +1,12 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { Check, Compass, Target, TrendingUp, User, Sparkles, CircleCheck, Flag, Rocket } from "lucide-react";
+import { Check, Compass, Target, TrendingUp, User, CircleCheck, Flag, Rocket } from "lucide-react";
 import clsx from "clsx";
 import { hero } from "@/content/fr";
-import { CheckDot, Container, IconTile, PillButton, Reveal } from "@/components/shared";
+import { CheckDot, Container, IconTile, Reveal } from "@/components/shared";
 import { VslVideo } from "@/components/VslVideo";
+import { BookingButton } from "@/components/Booking";
 
 const grayAvatars = [
   { x: "12%", y: "30%", s: 34 },
@@ -207,9 +208,7 @@ export function Hero() {
         </Reveal>
 
         <Reveal delay={0.15} className="mt-7">
-          <PillButton href="#offre" icon={Sparkles}>
-            {hero.cta}
-          </PillButton>
+          <BookingButton>{hero.cta}</BookingButton>
         </Reveal>
 
         <Reveal delay={0.2}>

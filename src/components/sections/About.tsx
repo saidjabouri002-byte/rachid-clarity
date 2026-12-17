@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Quote, BadgeCheck } from "lucide-react";
 import { about } from "@/content/fr";
 import { Container, HeadingWithTile, Reveal, SectionLabel } from "@/components/shared";
+import { WhatsAppButton } from "@/components/Booking";
 import { Sparkle } from "lucide-react";
 
 function Portrait() {
@@ -11,12 +12,12 @@ function Portrait() {
     <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[16px] bg-[linear-gradient(160deg,#dfe6ff_0%,#eee4ff_55%,#f7f7f9_100%)]">
       <div className="absolute inset-x-[10%] top-[18%] h-[55%] rounded-full bg-[radial-gradient(closest-side,rgba(122,168,255,.35),transparent)] blur-2xl" aria-hidden />
       <Image
-        src="/images/rachid-portrait.webp"
+        src="/images/rachid-portrait.jpg"
         alt={about.signName}
-        width={744}
-        height={930}
+        width={751}
+        height={939}
         sizes="(min-width: 1024px) 380px, 100vw"
-        className="absolute inset-0 h-full w-full object-cover object-[50%_20%] scale-[1.2] origin-[60%_4%]"
+        className="absolute inset-0 h-full w-full object-cover object-[62%_30%]"
       />
       <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[10.5px] font-medium shadow-[var(--shadow-soft)] backdrop-blur">
         <BadgeCheck className="h-3.5 w-3.5 text-blue" /> {about.badge}
@@ -63,6 +64,7 @@ export function About() {
                 <p className="text-[13px] font-semibold">{about.signName}</p>
                 <p className="text-[11.5px] text-subtle">{about.signRole}</p>
               </div>
+              <WhatsAppButton size="sm" label="Parler à Rachid" className="ml-auto" />
             </div>
           </div>
         </Reveal>

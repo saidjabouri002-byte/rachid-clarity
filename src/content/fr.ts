@@ -5,13 +5,24 @@ export const brand = {
   wordmark: "clarity",
   price: "200 $",
   checkoutUrl: process.env.NEXT_PUBLIC_CHECKOUT_URL ?? "#offre",
+  whatsapp: "447365342138",
+};
+
+export const booking = {
+  badge: "Réponse sur WhatsApp",
+  title: "Structurons votre business ensemble",
+  subtitle: "4 questions rapides. Votre demande s'ouvre dans WhatsApp, prête à envoyer à Rachid.",
+  problems: ["Pas assez de clients", "Offre pas claire", "Manque d'organisation", "Pas de stratégie"],
+  submit: "Envoyer sur WhatsApp",
+  privacy: "Vos informations ne sont partagées qu'avec Rachid.",
+  whatsappCta: "Réserver sur WhatsApp",
+  whatsappMessage: "Bonjour Rachid 👋 Je souhaite réserver ma place dans The Business Clarity & Growth System.",
 };
 
 export const nav = {
   links: [
     { label: "Méthode", href: "#methode" },
     { label: "Programme", href: "#programme" },
-    { label: "Feuille de route", href: "#roadmap" },
     { label: "Offre", href: "#offre" },
     { label: "FAQ", href: "#faq" },
   ],
@@ -396,42 +407,6 @@ export const whyDifferent = {
   strong: "Moins de dispersion. Plus de clarté. Des actions mieux structurées.",
 };
 
-export const roadmap = {
-  label: "Feuille de route",
-  titleBefore: "Votre feuille de route sur 90 jours : de la clarté à",
-  titleHighlight: "l'exécution.",
-  steps: [
-    {
-      days: "JOURS 01 À 30",
-      milestone: "J30",
-      name: "CLARIFY & BUILD",
-      title: "Construisez les fondations.",
-      text: "Pendant cette première étape, vous travaillez sur votre positionnement, votre client idéal, vos objectifs et votre offre.",
-      goalLabel: "Votre objectif au jour 30 :",
-      goal: "disposer d'une direction stratégique claire et d'une offre structurée, prête à être présentée.",
-    },
-    {
-      days: "JOURS 31 À 60",
-      milestone: "J60",
-      name: "LAUNCH & ACQUIRE",
-      title: "Transformez votre stratégie en actions commerciales.",
-      text: "Vous commencez à déployer votre système d'acquisition, à prospecter, à présenter votre offre et à observer les premières réactions de votre marché.",
-      goalLabel: "Votre objectif au jour 60 :",
-      goal: "disposer d'un processus d'acquisition actif, avec des premières données à analyser.",
-    },
-    {
-      days: "JOURS 61 À 90",
-      milestone: "J90",
-      name: "OPTIMIZE & GROW",
-      title: "Mesurez, améliorez et préparez la suite.",
-      text: "Vous analysez vos actions, identifiez les blocages et définissez vos prochaines priorités.",
-      goalLabel: "Votre objectif au jour 90 :",
-      goal: "disposer d'un business mieux structuré, d'un système d'acquisition que vous pouvez continuer à améliorer et d'un plan concret pour la suite.",
-    },
-  ],
-  footer: "90 jours pour construire vos fondations. Pas simplement pour accumuler des informations.",
-};
-
 export const about = {
   label: "À propos",
   titleBefore: "Pourquoi j'ai créé The Business Clarity & Growth",
@@ -591,7 +566,6 @@ export const footer = {
     {
       title: "Explorer",
       links: [
-        { label: "Feuille de route", href: "#roadmap" },
         { label: "Offre", href: "#offre" },
         { label: "Garantie", href: "#garantie" },
       ],

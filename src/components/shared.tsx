@@ -133,13 +133,17 @@ export function PillButton({
   size = "md",
   className,
   variant = "dark",
+  onClick,
+  target,
 }: {
   children: ReactNode;
-  href: string;
+  href?: string;
   icon?: LucideIcon;
   size?: "sm" | "md" | "lg";
   className?: string;
-  variant?: "dark" | "light";
+  variant?: "dark" | "light" | "whatsapp";
+  onClick?: () => void;
+  target?: string;
 }) {
   const sizes = {
     sm: "h-8 pl-3.5 pr-1.5 text-[12px] gap-2",
@@ -149,11 +153,17 @@ export function PillButton({
   const variants = {
     dark: "bg-ink text-white shadow-[var(--shadow-btn)] hover:bg-[#1b1b22]",
     light: "bg-white text-ink shadow-[var(--shadow-soft)] border border-line",
+    whatsapp: "bg-[#25D366] text-white shadow-[0_8px_20px_-8px_rgba(37,211,102,.7)] hover:bg-[#1fbe5b]",
   }[variant];
+  const Tag = href ? "a" : "button";
   return (
-    <a
-      href={href}
+    <Tag
+      {...(href
+        ? { href, target, rel: target === "_blank" ? "noopener noreferrer" : undefined }
+        : { type: "button" as const })}
+      onClick={onClick}
       className={clsx(
+        "cursor-pointer",
         "group inline-flex shrink-0 items-center whitespace-nowrap rounded-full font-medium tracking-[-0.01em] transition-all duration-200 hover:-translate-y-0.5",
         sizes,
         variants,
@@ -165,12 +175,12 @@ export function PillButton({
         className={clsx(
           "inline-flex items-center justify-center rounded-full transition-transform duration-200 group-hover:rotate-12",
           size === "sm" ? "h-5 w-5" : "h-7 w-7",
-          variant === "dark" ? "bg-white/12" : "bg-ink text-white",
+          variant === "light" ? "bg-ink text-white" : variant === "whatsapp" ? "bg-white/20" : "bg-white/12",
         )}
       >
         <Icon className={size === "sm" ? "h-3 w-3" : "h-3.5 w-3.5"} strokeWidth={2.2} />
       </span>
-    </a>
+    </Tag>
   );
 }
 

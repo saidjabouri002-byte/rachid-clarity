@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, Quote, ShieldCheck, Wallet, ArrowUpRight } from "lucide-react";
+import { Check, Quote, ShieldCheck, Wallet } from "lucide-react";
 import clsx from "clsx";
 import { brand, guarantee, offer } from "@/content/fr";
-import { Container, HeadingWithTile, PillButton, Reveal, IconTile } from "@/components/shared";
+import { Container, HeadingWithTile, Reveal, IconTile } from "@/components/shared";
+import { BookingButton, WhatsAppButton } from "@/components/Booking";
 
 export function Offer() {
   const [tab, setTab] = useState(0);
@@ -112,9 +113,8 @@ export function Offer() {
                       </motion.div>
                     </AnimatePresence>
                   </div>
-                  <PillButton href={brand.checkoutUrl} icon={ArrowUpRight} className="mt-4 w-full justify-between">
-                    {offer.cta}
-                  </PillButton>
+                  <BookingButton className="mt-4 w-full justify-between">{offer.cta}</BookingButton>
+                  <WhatsAppButton className="mt-2 w-full justify-between" />
                 </div>
                 <p className="mt-3 text-center text-[11px] text-subtle">{offer.micro}</p>
               </div>
